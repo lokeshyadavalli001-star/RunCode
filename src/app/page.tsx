@@ -211,6 +211,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Native Banner Ad Unit */}
+      <AdSlot placement="in-content" className="mb-16" />
+
       {/* 4. Interactive Code Visualizer Showcase */}
       <section aria-labelledby="visualizer-heading" className="mb-20">
         <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-blue-50/40 p-6 sm:p-10 dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/20">

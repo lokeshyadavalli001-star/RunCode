@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AdsterraGlobalScripts } from '@/components/ads/AdsterraGlobalScripts';
 import { GoogleAnalytics } from '@/components/seo/GoogleAnalytics';
 import { SITE_CONFIG } from '@/lib/seo/config';
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </ThemeProvider>
         <GoogleAnalytics />
+        <AdsterraGlobalScripts />
       </body>
     </html>
   );

@@ -9,15 +9,33 @@ interface AdSlotProps {
 }
 
 const SIZE_CLASSES: Record<AdPlacement, string> = {
-  'top-banner': 'min-h-[90px] w-full max-w-[728px]',
-  'sidebar-rect': 'min-h-[250px] w-full max-w-[300px]',
-  'in-content': 'min-h-[120px] w-full',
+  'top-banner': 'min-h-[112px] w-full max-w-[748px]',
+  'sidebar-rect': 'min-h-[200px] w-full max-w-[320px]',
+  'in-content': 'min-h-[140px] w-full',
 };
+
+function buildAdsterraBannerHtml(key: string, scriptUrl: string, width: number, height: number): string {
+  return `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;justify-content:center;align-items:center;}</style></head>
+<body>
+<script>
+  atOptions = {
+    'key' : '${key}',
+    'format' : 'iframe',
+    'height' : ${height},
+    'width' : ${width},
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="${scriptUrl}"></script>
+</body>
+</html>`;
+}
 
 /**
  * Provider-agnostic, CLS-safe ad container.
- * Supports: Google AdSense, Adsterra (Banner/Native only), Carbon Ads (exclusive).
- * Disabled by default until NEXT_PUBLIC_ADS_ENABLED=true and real credentials are supplied.
+ * Supports: Adsterra (728x90 Banner + Native Banner), Google AdSense, Carbon Ads (exclusive).
  */
 export function AdSlot({ placement, className = '' }: AdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -35,6 +53,22 @@ export function AdSlot({ placement, className = '' }: AdSlotProps) {
       } catch {
         // Ignore adblock / script load errors
       }
+      return;
+    }
+
+    if (ADS_CONFIG.provider === 'adsterra' && placement !== 'top-banner') {
+      const { containerId, scriptUrl } = ADS_CONFIG.adsterra.nativeBanner;
+      node.innerHTML = '';
+
+      const target = document.createElement('div');
+      target.id = containerId;
+      node.appendChild(target);
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.setAttribute('data-cfasync', 'false');
+      script.src = scriptUrl;
+      node.appendChild(script);
       return;
     }
 
@@ -61,6 +95,7 @@ export function AdSlot({ placement, className = '' }: AdSlotProps) {
       <span className="mb-1 self-end text-[10px] font-medium uppercase tracking-wider text-slate-400">
         Ad
       </span>
+
       {ADS_CONFIG.provider === 'adsense' ? (
         <ins
           className="adsbygoogle block w-full"
@@ -69,6 +104,23 @@ export function AdSlot({ placement, className = '' }: AdSlotProps) {
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
+      ) : ADS_CONFIG.provider === 'adsterra' && placement === 'top-banner' ? (
+        <div className="flex w-full justify-center overflow-x-auto">
+          <iframe
+            title="Advertisement"
+            width={ADS_CONFIG.adsterra.banner728x90.width}
+            height={ADS_CONFIG.adsterra.banner728x90.height}
+            scrolling="no"
+            frameBorder="0"
+            srcDoc={buildAdsterraBannerHtml(
+              ADS_CONFIG.adsterra.banner728x90.key,
+              ADS_CONFIG.adsterra.banner728x90.scriptUrl,
+              ADS_CONFIG.adsterra.banner728x90.width,
+              ADS_CONFIG.adsterra.banner728x90.height,
+            )}
+            className="max-w-full border-0"
+          />
+        </div>
       ) : (
         <div
           ref={containerRef}
