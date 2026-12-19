@@ -1,0 +1,24 @@
+Keyword,Country,Search volume,Competition,Intent,Priority,Target URL
+Online C compiler,India,Research,Research,Tool,High,/online-c-compiler
+Online C compiler,Worldwide,Research,Research,Tool,High,/online-c-compiler
+Online C++ compiler,Worldwide,Research,Research,Tool,High,/online-cpp-compiler
+Online Python compiler,India,Research,Research,Tool,High,/online-python-compiler
+Online Python compiler,Worldwide,Research,Research,Tool,High,/online-python-compiler
+Online Java compiler,Worldwide,Research,Research,Tool,High,/online-java-compiler
+Online JavaScript compiler,Worldwide,Research,Research,Tool,High,/online-javascript-compiler
+Online TypeScript compiler,Worldwide,Research,Research,Tool,High,/online-typescript-compiler
+Online Go compiler,Worldwide,Research,Research,Tool,High,/online-go-compiler
+Online Rust compiler,Worldwide,Research,Research,Tool,High,/online-rust-compiler
+Online C# compiler,Worldwide,Research,Research,Tool,High,/online-csharp-compiler
+Online PHP compiler,Worldwide,Research,Research,Tool,High,/online-php-compiler
+Online SQL compiler,Worldwide,Research,Research,Tool,High,/online-sql-compiler
+Data structure visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer
+Algorithm visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer
+Array visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/arrays
+Linked list visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/linked-list
+Stack visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/stack
+Queue visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/queue
+Tree visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/trees
+Sorting visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/sorting
+Binary search visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/searching
+Recursion visualizer,Worldwide,Research,Research,Educational,Medium,/visualizer/recursion
